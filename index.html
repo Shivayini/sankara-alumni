@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankara Alumni System</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #1a73e8; text-align: center; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; transition: border-color 0.3s; }
+        input:focus { border-color: #1a73e8; outline: none; }
+        button { width: 100%; padding: 12px; background-color: #1a73e8; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 1rem; }
+        button:hover { background-color: #1557b0; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sankara Alumni System</h2>
+    <form id="alumniForm">
+        <div class="form-group">
+            <label for="alumniName">Alumni Name</label>
+            <input type="text" id="alumniName" name="alumniName" required placeholder="Enter full name">
+        </div>
+        <div class="form-group">
+            <label for="batch">Batch</label>
+            <input type="text" id="batch" name="batch" required placeholder="e.g. 2015-2019">
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required placeholder="Enter mobile number">
+        </div>
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" name="email" required placeholder="Enter email address">
+        </div>
+        <button type="submit" id="submitBtn">Submit Details</button>
+    </form>
+</div>
+
+<script>
+    // ⚠️ REPLACE THE URL BELOW WITH YOUR DEPLOYED WEB APP URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbx_1MI44HH0Y7eeRPag3i1QSC7G4LgySf7G7c6OtmOI-EbPAe01S6-xa9WCu4QEQ03qmg/exec';
+    const form = document.getElementById('alumniForm');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = "Processing...";
+
+        // The labels here (alumniName, batch, etc.) match the script we wrote
+        const formData = {
+            alumniName: document.getElementById('alumniName').value,
+            batch: document.getElementById('batch').value,
+            phone: document.getElementById('phone').value,
+            email: document.getElementById('email').value
+        };
+
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors', // Important for Google Apps Script requests
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            alert("Success! Your details have been added to the Sankara Alumni System.");
+            form.reset();
+            btn.disabled = false;
+            btn.innerText = "Submit Details";
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            alert("Something went wrong. Please check your connection and try again.");
+            btn.disabled = false;
+            btn.innerText = "Submit Details";
+        });
+    });
+</script>
+
+</body>
+</html>
